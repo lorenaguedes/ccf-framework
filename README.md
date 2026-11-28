@@ -60,7 +60,7 @@ ccf-framework/
 ### 1. Clonar o repositório
 
 ```
-git clone https://github.com/lorenaguedess/ccf-framework.git
+git clone https://github.com/lorenaguedes/ccf-framework.git
 cd ccf-framework
 ```
 
@@ -172,6 +172,21 @@ Atalho para não digitar módulos longos. Todas as execuções usam dados sinté
 ```
 
 `./ccf status` aponta chaincode desatualizado antes de qualquer execução; `./ccf demo` aborta se a infraestrutura estiver incompleta. `./ccf --ajuda` lista os comandos.
+
+## Apresentação da defesa (`./ccf apresentacao`)
+
+Slides da defesa com demonstrações ao vivo no framework real. Nos slides de resultado, um terminal mostra cada passo no momento em que ele é executado: as chamadas Python e os comandos `peer` da rede Fabric, com a saída.
+
+- **Integridade e custódia:** uma evidência sintética é gravada no LocalStack, coletada (SHA-256 na coleta) e registrada no ledger. Na demonstração, 1 bit de uma cópia é alterado e o framework chama `VerificarIntegridade`. Depois, transferências de custódia assinadas pela Org1 ou pela Org2 são aceitas ou recusadas pelo contrato v2.
+- **Caso multimodal (C4):** escolhem-se as entradas do caso (imagem na base de referência ou fora dela, conversa suspeita ou normal, logs com ou sem anomalias), e o orquestrador do C4 roda coleta, E1 a E5, regras R1 a R4, custódia, verificação na recoleta e laudo em PDF.
+- **Prevalência e precisão:** a eq. (5.1) calculada nos slides para a prevalência e o conjunto escolhidos.
+
+```bash
+./ccf status          # tudo [OK]?
+./ccf apresentacao    # abre em http://localhost:8765 (o Chrome do Windows acessa a WSL por localhost)
+```
+
+Ao iniciar, o servidor prepara as evidências e carrega os modelos em segundo plano. Nos slides, **S** mostra o status, **N** as notas e **F** a tela cheia. Se o servidor não responder ou uma chamada falhar, os slides passam sozinhos para o modo simulado; o mesmo arquivo `modulo_apresentacao/web/index.html`, aberto direto no navegador, é o plano B offline. Para trocar a Figura 8, salve a nova versão em `modulo_apresentacao/web/figuras/figura8.png`. O código usa só a biblioteca padrão e é testado com dublês (`modulo_apresentacao/tests`). As evidências das demonstrações recebem o prefixo `evid-banca-`, e o laudo é gravado em `modulo_apresentacao/saida/`, separado dos logs dos cenários.
 
 ## Testes e Qualidade
 

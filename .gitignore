@@ -26,3 +26,6 @@ modulo_ia/models/*
 !modulo_ia/models/modelo_e4_embeddings.json
 .coverage
 modulo_ia/tests/imagens_borderline/
+
+# Apresentacao: laudos gerados durante os ensaios
+modulo_apresentacao/saida/

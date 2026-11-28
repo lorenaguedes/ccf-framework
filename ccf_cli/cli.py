@@ -11,6 +11,7 @@ CLI do framework CCF: comandos curtos no lugar das chamadas longas de modulos.
   ./ccf resumo                  tabela dos logs de execucao
   ./ccf laudos                  lista os laudos PDF gerados
   ./ccf testes [--go]           suite pytest (e testes do chaincode)
+  ./ccf apresentacao [--porta 8765]   slides interativos da defesa ligados ao framework real
 
 Todas as execucoes usam dados sinteticos. Os executores sao injetaveis (testes).
 """
@@ -234,6 +235,11 @@ def cmd_testes(args, executar) -> int:
     return rc
 
 
+def cmd_apresentacao(args, executar) -> int:
+    extra = ["--porta", str(args.porta)] + (["--sem-aquecimento"] if args.sem_aquecimento else [])
+    return _rodar(["poetry", "run", "python", "-m", "modulo_apresentacao.servidor", *extra], executar)
+
+
 # ---------------------------------------------------------------- parser
 def criar_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="ccf", description=__doc__,
@@ -267,6 +273,10 @@ def criar_parser() -> argparse.ArgumentParser:
     t = sub.add_parser("testes")
     t.add_argument("--go", action="store_true", help="inclui go test do chaincode")
     t.set_defaults(f=cmd_testes)
+    ap = sub.add_parser("apresentacao")
+    ap.add_argument("--porta", type=int, default=8765)
+    ap.add_argument("--sem-aquecimento", action="store_true", help="nao prepara evidencias nem modelos ao iniciar")
+    ap.set_defaults(f=cmd_apresentacao)
     return p
 
 
