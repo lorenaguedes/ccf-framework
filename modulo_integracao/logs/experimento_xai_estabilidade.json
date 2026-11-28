@@ -1,0 +1,260 @@
+[
+  {
+    "imagem": "solida_c1",
+    "escore_modelo": 0.0102,
+    "estabilidade": [
+      {
+        "num_samples": 500,
+        "n_segmentos": null,
+        "pares": 3,
+        "pares_com_sinal": 3,
+        "jaccard_medio": 0.5212,
+        "jaccard_desvio": 0.1816,
+        "configuracao": "quickshift/probabilidade",
+        "espaco": "probabilidade"
+      },
+      {
+        "num_samples": 1000,
+        "n_segmentos": null,
+        "pares": 3,
+        "pares_com_sinal": 3,
+        "jaccard_medio": 0.5258,
+        "jaccard_desvio": 0.2243,
+        "configuracao": "quickshift/probabilidade",
+        "espaco": "probabilidade"
+      },
+      {
+        "num_samples": 500,
+        "n_segmentos": null,
+        "pares": 3,
+        "pares_com_sinal": 3,
+        "jaccard_medio": 1.0,
+        "jaccard_desvio": 0.0,
+        "configuracao": "quickshift/logit",
+        "espaco": "logit"
+      },
+      {
+        "num_samples": 1000,
+        "n_segmentos": null,
+        "pares": 3,
+        "pares_com_sinal": 3,
+        "jaccard_medio": 1.0,
+        "jaccard_desvio": 0.0,
+        "configuracao": "quickshift/logit",
+        "espaco": "logit"
+      },
+      {
+        "num_samples": 500,
+        "n_segmentos": 16,
+        "pares": 3,
+        "pares_com_sinal": 3,
+        "jaccard_medio": 1.0,
+        "jaccard_desvio": 0.0,
+        "configuracao": "slic16/probabilidade",
+        "espaco": "probabilidade"
+      },
+      {
+        "num_samples": 1000,
+        "n_segmentos": 16,
+        "pares": 3,
+        "pares_com_sinal": 3,
+        "jaccard_medio": 1.0,
+        "jaccard_desvio": 0.0,
+        "configuracao": "slic16/probabilidade",
+        "espaco": "probabilidade"
+      },
+      {
+        "num_samples": 500,
+        "n_segmentos": 16,
+        "pares": 3,
+        "pares_com_sinal": 3,
+        "jaccard_medio": 0.8557,
+        "jaccard_desvio": 0.0019,
+        "configuracao": "slic16/logit",
+        "espaco": "logit"
+      },
+      {
+        "num_samples": 1000,
+        "n_segmentos": 16,
+        "pares": 3,
+        "pares_com_sinal": 3,
+        "jaccard_medio": 0.8569,
+        "jaccard_desvio": 0.0021,
+        "configuracao": "slic16/logit",
+        "espaco": "logit"
+      }
+    ]
+  },
+  {
+    "imagem": "formas",
+    "escore_modelo": 0.005,
+    "estabilidade": [
+      {
+        "num_samples": 500,
+        "n_segmentos": null,
+        "pares": 3,
+        "pares_com_sinal": 3,
+        "jaccard_medio": 0.502,
+        "jaccard_desvio": 0.3521,
+        "configuracao": "quickshift/probabilidade",
+        "espaco": "probabilidade"
+      },
+      {
+        "num_samples": 1000,
+        "n_segmentos": null,
+        "pares": 3,
+        "pares_com_sinal": 3,
+        "jaccard_medio": 1.0,
+        "jaccard_desvio": 0.0,
+        "configuracao": "quickshift/probabilidade",
+        "espaco": "probabilidade"
+      },
+      {
+        "num_samples": 500,
+        "n_segmentos": null,
+        "pares": 3,
+        "pares_com_sinal": 3,
+        "jaccard_medio": 0.751,
+        "jaccard_desvio": 0.3521,
+        "configuracao": "quickshift/logit",
+        "espaco": "logit"
+      },
+      {
+        "num_samples": 1000,
+        "n_segmentos": null,
+        "pares": 3,
+        "pares_com_sinal": 3,
+        "jaccard_medio": 0.502,
+        "jaccard_desvio": 0.3521,
+        "configuracao": "quickshift/logit",
+        "espaco": "logit"
+      },
+      {
+        "num_samples": 500,
+        "n_segmentos": 16,
+        "pares": 3,
+        "pares_com_sinal": 3,
+        "jaccard_medio": 0.8925,
+        "jaccard_desvio": 0.1521,
+        "configuracao": "slic16/probabilidade",
+        "espaco": "probabilidade"
+      },
+      {
+        "num_samples": 1000,
+        "n_segmentos": 16,
+        "pares": 3,
+        "pares_com_sinal": 3,
+        "jaccard_medio": 0.6774,
+        "jaccard_desvio": 0.0,
+        "configuracao": "slic16/probabilidade",
+        "espaco": "probabilidade"
+      },
+      {
+        "num_samples": 500,
+        "n_segmentos": 16,
+        "pares": 3,
+        "pares_com_sinal": 3,
+        "jaccard_medio": 0.871,
+        "jaccard_desvio": 0.1824,
+        "configuracao": "slic16/logit",
+        "espaco": "logit"
+      },
+      {
+        "num_samples": 1000,
+        "n_segmentos": 16,
+        "pares": 3,
+        "pares_com_sinal": 3,
+        "jaccard_medio": 0.7421,
+        "jaccard_desvio": 0.1824,
+        "configuracao": "slic16/logit",
+        "espaco": "logit"
+      }
+    ]
+  },
+  {
+    "imagem": "degrade_quente_ruido",
+    "escore_modelo": 0.0072,
+    "estabilidade": [
+      {
+        "num_samples": 500,
+        "n_segmentos": null,
+        "pares": 3,
+        "pares_com_sinal": 3,
+        "jaccard_medio": 0.3768,
+        "jaccard_desvio": 0.164,
+        "configuracao": "quickshift/probabilidade",
+        "espaco": "probabilidade"
+      },
+      {
+        "num_samples": 1000,
+        "n_segmentos": null,
+        "pares": 3,
+        "pares_com_sinal": 3,
+        "jaccard_medio": 0.5493,
+        "jaccard_desvio": 0.0565,
+        "configuracao": "quickshift/probabilidade",
+        "espaco": "probabilidade"
+      },
+      {
+        "num_samples": 500,
+        "n_segmentos": null,
+        "pares": 3,
+        "pares_com_sinal": 3,
+        "jaccard_medio": 0.5239,
+        "jaccard_desvio": 0.153,
+        "configuracao": "quickshift/logit",
+        "espaco": "logit"
+      },
+      {
+        "num_samples": 1000,
+        "n_segmentos": null,
+        "pares": 3,
+        "pares_com_sinal": 3,
+        "jaccard_medio": 0.8696,
+        "jaccard_desvio": 0.1845,
+        "configuracao": "quickshift/logit",
+        "espaco": "logit"
+      },
+      {
+        "num_samples": 500,
+        "n_segmentos": 16,
+        "pares": 3,
+        "pares_com_sinal": 3,
+        "jaccard_medio": 0.3509,
+        "jaccard_desvio": 0.0692,
+        "configuracao": "slic16/probabilidade",
+        "espaco": "probabilidade"
+      },
+      {
+        "num_samples": 1000,
+        "n_segmentos": 16,
+        "pares": 3,
+        "pares_com_sinal": 3,
+        "jaccard_medio": 0.3957,
+        "jaccard_desvio": 0.1312,
+        "configuracao": "slic16/probabilidade",
+        "espaco": "probabilidade"
+      },
+      {
+        "num_samples": 500,
+        "n_segmentos": 16,
+        "pares": 3,
+        "pares_com_sinal": 3,
+        "jaccard_medio": 0.5304,
+        "jaccard_desvio": 0.0575,
+        "configuracao": "slic16/logit",
+        "espaco": "logit"
+      },
+      {
+        "num_samples": 1000,
+        "n_segmentos": 16,
+        "pares": 3,
+        "pares_com_sinal": 3,
+        "jaccard_medio": 0.5503,
+        "jaccard_desvio": 0.0659,
+        "configuracao": "slic16/logit",
+        "espaco": "logit"
+      }
+    ]
+  }
+]

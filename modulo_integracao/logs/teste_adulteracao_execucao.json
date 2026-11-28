@@ -1,6 +1,6 @@
 {
   "teste": "adulteracao",
-  "executado_em": "2026-11-08T06:22:33.820143+00:00",
+  "executado_em": "2026-11-15T23:01:06.215366+00:00",
   "resultado": {
     "evidence_id": "evid-adulteracao-aws-ee7911c243c8",
     "registro_custodia": {
@@ -9,7 +9,7 @@
       "chaincode_status": 200,
       "hash": "ee7911c243c8edc580037ca910dff01287de72fe1e0f7bff36f3a980a3e02a20",
       "hash_no_ledger": "ee7911c243c8edc580037ca910dff01287de72fe1e0f7bff36f3a980a3e02a20",
-      "acao": "registrada"
+      "acao": "ja_registrada"
     },
     "adulteracao_aplicada": {
       "deslocamento": 706,

@@ -1,0 +1,91 @@
+{
+  "cenario": "benchmark",
+  "modo": "n=1000,fabric=100",
+  "executado_em": "2026-11-15T23:05:04.944985+00:00",
+  "ambiente": {
+    "python": "3.11.15",
+    "sistema": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35"
+  },
+  "resultado": {
+    "coleta": {
+      "n": 1000,
+      "global": {
+        "coletas": 1000,
+        "integras": 1000,
+        "falhas": 0,
+        "taxa_integridade": 1.0,
+        "taxa_integridade_ic95": [
+          0.9962,
+          1.0
+        ],
+        "media_s": 0.0054,
+        "p50_s": 0.0039,
+        "p95_s": 0.0089,
+        "max_s": 0.0474
+      },
+      "por_provedor": {
+        "aws": {
+          "coletas": 334,
+          "integras": 334,
+          "falhas": 0,
+          "taxa_integridade": 1.0,
+          "taxa_integridade_ic95": [
+            0.9886,
+            1.0
+          ],
+          "media_s": 0.0085,
+          "p50_s": 0.0076,
+          "p95_s": 0.011,
+          "max_s": 0.0474
+        },
+        "azure": {
+          "coletas": 333,
+          "integras": 333,
+          "falhas": 0,
+          "taxa_integridade": 1.0,
+          "taxa_integridade_ic95": [
+            0.9886,
+            1.0
+          ],
+          "media_s": 0.0042,
+          "p50_s": 0.0037,
+          "p95_s": 0.0066,
+          "max_s": 0.0317
+        },
+        "gcp": {
+          "coletas": 333,
+          "integras": 333,
+          "falhas": 0,
+          "taxa_integridade": 1.0,
+          "taxa_integridade_ic95": [
+            0.9886,
+            1.0
+          ],
+          "media_s": 0.0035,
+          "p50_s": 0.0034,
+          "p95_s": 0.0044,
+          "max_s": 0.0057
+        }
+      },
+      "falhas": []
+    },
+    "fabric": {
+      "n": 100,
+      "confirmadas": 100,
+      "falhas": 0,
+      "taxa_sucesso": 1.0,
+      "taxa_sucesso_ic95": [
+        0.963,
+        1.0
+      ],
+      "vazao_sequencial_tx_por_s": 0.4604,
+      "duracao_total_s": 217.19,
+      "media_s": 2.1716,
+      "p50_s": 2.1553,
+      "p95_s": 2.2644,
+      "max_s": 2.3065,
+      "falhas_detalhe": [],
+      "intervalo_consulta_s": 0.1
+    }
+  }
+}

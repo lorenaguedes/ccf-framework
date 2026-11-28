@@ -1,0 +1,109 @@
+{
+  "cenario": "custodia_completa",
+  "executado_em": "2026-11-15T23:01:13.696413+00:00",
+  "resultado": {
+    "evidence_id": "evid-custodia-aws-ee7911c243c8-20261115230106",
+    "hash": "ee7911c243c8edc580037ca910dff01287de72fe1e0f7bff36f3a980a3e02a20",
+    "verificacoes": [
+      {
+        "id": "V1",
+        "descricao": "Registro novo pelo contrato, custodiante inicial = Org1, historico vazio",
+        "esperado": {
+          "acao": "registrada",
+          "custodiante": "Org1MSP",
+          "historico": 0
+        },
+        "obtido": {
+          "acao": "registrada",
+          "custodiante": "Org1MSP",
+          "historico": 0
+        },
+        "ok": true
+      },
+      {
+        "id": "V2",
+        "descricao": "Org1 transfere a custodia para a Org2",
+        "esperado": {
+          "custodiante": "Org2MSP",
+          "n_transferencias": 1
+        },
+        "obtido": {
+          "custodiante": "Org2MSP",
+          "n_transferencias": 1
+        },
+        "ok": true
+      },
+      {
+        "id": "V3",
+        "descricao": "Antigo custodiante (Org1) nao pode transferir de novo: contrato rejeita",
+        "esperado": "rejeicao 'transferencia nao autorizada'",
+        "obtido": "Falha ao transferir a custodia: Error: endorsement failure during invoke. response: status:500 message:\"transferência não autorizada: o custodiante atual é 'Org2MSP' e o chamador é 'Org1MSP'\"",
+        "ok": true
+      },
+      {
+        "id": "V4",
+        "descricao": "Custodiante (Org2) nao pode transferir para si mesmo: contrato rejeita",
+        "esperado": "rejeicao 'cessionario ja e o custodiante'",
+        "obtido": "Falha ao transferir a custodia: Error: endorsement failure during invoke. response: status:500 message:\"o cessionário 'Org2MSP' já é o custodiante atual\"",
+        "ok": true
+      },
+      {
+        "id": "V5",
+        "descricao": "Org2 devolve a custodia a Org1",
+        "esperado": {
+          "custodiante": "Org1MSP",
+          "n_transferencias": 2
+        },
+        "obtido": {
+          "custodiante": "Org1MSP",
+          "n_transferencias": 2
+        },
+        "ok": true
+      },
+      {
+        "id": "V6",
+        "descricao": "Cadeia reconstituida do ledger: eventos encadeados, instantes nao decrescentes, hash integro",
+        "esperado": {
+          "integridade_valida": true,
+          "encadeada": true,
+          "instantes_nao_decrescentes": true,
+          "eventos": 2
+        },
+        "obtido": {
+          "integridade_valida": true,
+          "encadeada": true,
+          "instantes_nao_decrescentes": true,
+          "eventos": 2
+        },
+        "ok": true
+      }
+    ],
+    "cadeia_reconstituida": [
+      {
+        "msp_cedente": "Org1MSP",
+        "msp_cessionario": "Org2MSP",
+        "timestamp": "2026-11-15T23:01:09.139076007Z",
+        "motivacao": "encaminhamento ao laboratorio pericial"
+      },
+      {
+        "msp_cedente": "Org2MSP",
+        "msp_cessionario": "Org1MSP",
+        "timestamp": "2026-11-15T23:01:11.514164115Z",
+        "motivacao": "devolucao apos a analise pericial"
+      }
+    ],
+    "estado_final": {
+      "custodiante_atual": "Org1MSP",
+      "agente_coletor_msp": "Org1MSP",
+      "registrado_em": "2026-11-15T23:01:06.873783528Z"
+    },
+    "latencias_confirmacao": {
+      "registro_s": 2.21,
+      "transferencia_org1_para_org2_s": 2.145,
+      "transferencia_org2_para_org1_s": 2.14
+    },
+    "n_verificacoes": 6,
+    "n_verificacoes_ok": 6,
+    "status_cenario": "SUCESSO"
+  }
+}

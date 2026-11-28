@@ -1,7 +1,7 @@
 {
   "cenario": "C1",
   "modo": "ramo_nsfw_forcado",
-  "executado_em": "2026-11-08T06:21:28.993705+00:00",
+  "executado_em": "2026-11-15T23:00:14.926743+00:00",
   "resultado": {
     "coleta": {
       "bucket": "ccf-evidence-bucket",
@@ -12,7 +12,7 @@
         "md5": "6c739f7df56d5cff6beb0805462f8c5c"
       },
       "size_bytes": 1412,
-      "collected_at": "2026-11-08T06:21:22.697624+00:00"
+      "collected_at": "2026-11-15T22:58:26.920858+00:00"
     },
     "classificacao": {
       "probabilidade_nsfw": 0.010225045494735241,
@@ -26,7 +26,7 @@
       "chaincode_status": 200,
       "hash": "ee7911c243c8edc580037ca910dff01287de72fe1e0f7bff36f3a980a3e02a20",
       "hash_no_ledger": "ee7911c243c8edc580037ca910dff01287de72fe1e0f7bff36f3a980a3e02a20",
-      "acao": "registrada"
+      "acao": "ja_registrada"
     },
     "status_pipeline": "SUCESSO",
     "verificacao_integridade": {
@@ -35,6 +35,36 @@
       "hash_recalculado": "ee7911c243c8edc580037ca910dff01287de72fe1e0f7bff36f3a980a3e02a20",
       "integridade_valida": true,
       "historico_transferencias": []
+    },
+    "explicabilidade": {
+      "metodo": "LIME (segmentos de imagem)",
+      "segmentacao": "SLIC (~16 segmentos)",
+      "num_samples": 1000,
+      "sementes": [
+        42,
+        43,
+        44
+      ],
+      "threshold": 0.5,
+      "resumo": {
+        "sinal_suficiente": true,
+        "fracao_area_alta_importancia": 0.3164,
+        "caixa_delimitadora": [
+          0,
+          33,
+          96,
+          96
+        ]
+      },
+      "estabilidade_jaccard": 0.7306,
+      "espaco_explicado": "logit",
+      "mapa_arquivo": "mapa_xai_c1_forcado.png",
+      "mapa_sha256": "097420f1459cfb56478303967fd04e9a3998c65e3615e1d699d823d7dc02c84b",
+      "limiar_decisao": 0.5,
+      "tamanho_imagem_explicada": [
+        128,
+        128
+      ]
     }
   }
 }

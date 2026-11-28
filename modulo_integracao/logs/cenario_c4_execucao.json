@@ -1,7 +1,7 @@
 {
   "cenario": "C4",
   "modo": "caso",
-  "executado_em": "2026-11-08T06:22:11.930146+00:00",
+  "executado_em": "2026-11-15T23:00:49.721688+00:00",
   "resultado": {
     "evidencias": [
       {
@@ -15,7 +15,7 @@
             "md5": "f3bfcba508ddf5ea9398800a91a2f288"
           },
           "size_bytes": 9518,
-          "collected_at": "2026-11-08T06:21:52.191494+00:00"
+          "collected_at": "2026-11-15T23:00:34.044240+00:00"
         },
         "estagios": {
           "E1": {
@@ -41,7 +41,7 @@
           "chaincode_status": 200,
           "hash": "0a298fe1529a67df1676b070ba4941460cc0a43f7b79d966298db403e75a0384",
           "hash_no_ledger": "0a298fe1529a67df1676b070ba4941460cc0a43f7b79d966298db403e75a0384",
-          "acao": "registrada",
+          "acao": "ja_registrada",
           "verificacao_integridade": {
             "hash_original": "0a298fe1529a67df1676b070ba4941460cc0a43f7b79d966298db403e75a0384",
             "hash_recalculado": "0a298fe1529a67df1676b070ba4941460cc0a43f7b79d966298db403e75a0384",
@@ -68,7 +68,7 @@
             "md5": "75d86bf2183229fac5ba1a97c91e4fee"
           },
           "size_bytes": 190,
-          "collected_at": "2026-11-08T06:21:54.997751+00:00"
+          "collected_at": "2026-11-15T23:00:37.155663+00:00"
         },
         "estagios": {
           "E4": {
@@ -89,7 +89,7 @@
           "chaincode_status": 200,
           "hash": "c09be7d9783867e8e832896bfd8e7cb3ccfb3babf2733dbb9eaeabffe55b07ab",
           "hash_no_ledger": "c09be7d9783867e8e832896bfd8e7cb3ccfb3babf2733dbb9eaeabffe55b07ab",
-          "acao": "registrada",
+          "acao": "ja_registrada",
           "verificacao_integridade": {
             "hash_original": "c09be7d9783867e8e832896bfd8e7cb3ccfb3babf2733dbb9eaeabffe55b07ab",
             "hash_recalculado": "c09be7d9783867e8e832896bfd8e7cb3ccfb3babf2733dbb9eaeabffe55b07ab",
@@ -116,7 +116,7 @@
             "md5": "9c232bbfdfa8e5c9f2f163ed3f75da70"
           },
           "size_bytes": 252,
-          "collected_at": "2026-11-08T06:22:05.002044+00:00"
+          "collected_at": "2026-11-15T23:00:49.342958+00:00"
         },
         "estagios": {
           "E5": {
@@ -133,7 +133,7 @@
           "chaincode_status": 200,
           "hash": "0f0595629479ffcb6b4d1a4a2b3c60af7a4520ac47c2484e5cb4490fcaf8e718",
           "hash_no_ledger": "0f0595629479ffcb6b4d1a4a2b3c60af7a4520ac47c2484e5cb4490fcaf8e718",
-          "acao": "registrada",
+          "acao": "ja_registrada",
           "verificacao_integridade": {
             "hash_original": "0f0595629479ffcb6b4d1a4a2b3c60af7a4520ac47c2484e5cb4490fcaf8e718",
             "hash_recalculado": "0f0595629479ffcb6b4d1a4a2b3c60af7a4520ac47c2484e5cb4490fcaf8e718",

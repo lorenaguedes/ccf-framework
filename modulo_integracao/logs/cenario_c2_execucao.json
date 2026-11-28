@@ -1,6 +1,6 @@
 {
   "cenario": "C2",
-  "executado_em": "2026-11-08T06:21:41.974064+00:00",
+  "executado_em": "2026-11-15T23:00:30.341214+00:00",
   "resultado": {
     "coleta": {
       "container_id": "container-msgs-c2",
@@ -11,7 +11,7 @@
         "md5": "75d86bf2183229fac5ba1a97c91e4fee"
       },
       "size_bytes": 190,
-      "collected_at": "2026-11-08T06:21:31.144460+00:00",
+      "collected_at": "2026-11-15T23:00:17.172550+00:00",
       "conteudo_texto": "hey, i really like talking to you\nyou are so mature for your age\nthis is our secret, dont tell your parents ok?\ndelete our chat after we talk\ni can send you a gift if you keep it between us\n"
     },
     "classificacao_grooming": {
@@ -30,7 +30,7 @@
       "chaincode_status": 200,
       "hash": "c09be7d9783867e8e832896bfd8e7cb3ccfb3babf2733dbb9eaeabffe55b07ab",
       "hash_no_ledger": "c09be7d9783867e8e832896bfd8e7cb3ccfb3babf2733dbb9eaeabffe55b07ab",
-      "acao": "registrada"
+      "acao": "ja_registrada"
     },
     "status_pipeline": "SUCESSO"
   },
