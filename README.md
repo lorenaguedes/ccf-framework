@@ -1,170 +1,182 @@
+# CSAM-CloudForensics (CCF)
 
-# CCF — Framework de Perícia Digital Multi-Modal para Combate ao CSAM
+Framework de perícia digital multimodal para apoiar investigações de exploração sexual infantil online (CSAM) em ambientes de nuvem. Integra coleta forense com hash no momento da aquisição, triagem por inteligência artificial com taxas de erro declaradas, explicabilidade das classificações e cadeia de custódia em Hyperledger Fabric, com laudo pericial em PDF.
 
-Framework de perícia digital multi-modal e distribuído que integra Inteligência
-Artificial (visão computacional, PLN e detecção de anomalias), Inteligência
-Artificial Explicável (XAI/LIME/SHAP) e Blockchain (Hyperledger Fabric) para
-detecção, coleta e preservação de evidências de CSAM em ambientes de nuvem.
+Repositório do Trabalho de Conclusão de Curso *Perícia digital multimodal em ambientes de nuvem para combate à exploração sexual infantil online (CSAM): um framework investigativo baseado em inteligência artificial explicável e blockchain*.
 
-Trabalho de Conclusão de Curso.
-Autora: Lorena Guedes.
+- **Autora:** Lorena de Oliveira Guedes
+- **Orientador:** Prof. Antônio Marcos Selmini
+- **Instituição:** ESPM, Sistemas de Informação, 2026
 
-## Status do Projeto
+> **Aviso ético.** Nenhum material ilícito foi obtido, armazenado ou processado em qualquer etapa deste trabalho. Todos os dados são sintéticos ou proxy públicos (UTKFace, PAN 2012), e os provedores de nuvem são emuladores locais. O framework produz **indícios para revisão pericial humana**, nunca uma conclusão sobre a prática de crime.
 
-**Todas as fases técnicas do cronograma (F1–F6) concluídas e validadas.**
+## Visão geral
 
-- ✅ Módulo de Coleta Multi-Nuvem (AWS, Azure, GCP, Docker)
-- ✅ Módulo de Blockchain (Hyperledger Fabric — chaincode de custódia)
-- ✅ Módulo de IA Multi-Modal (6 estágios: E1–E6)
-- ✅ Módulo de Integração (3 cenários RF14, laudo pericial RF12)
-- ✅ Fase 6 — Validação (comparação com ferramentas tradicionais, matriz de riscos)
+```
+Coleta (AWS, Azure, GCP emulados e Docker) ── SHA-256 no momento da coleta
+   │
+   ▼
+Análise por IA
+   E1  triagem por hash perceptual (PDQ)
+   E2  conteúdo explícito (OpenNSFW2)
+   E3  estimativa de idade (MiVOLO)
+   E4  aliciamento em conversas (embeddings multilíngues + regressão logística)
+   E5  anomalias em logs de acesso (Isolation Forest)
+   E6  explicabilidade: LIME (imagens) e oclusão por mensagem (texto)
+   │
+   ▼
+Avaliação do caso (regras R1 a R4) ──► Cadeia de custódia (Hyperledger Fabric, contrato v2)
+   │
+   ▼
+Laudo pericial em PDF (hashes, metadados, classificações, explicações e histórico de custódia)
+```
 
-## Arquitetura
+## Principais resultados
+
+Resultados obtidos em laboratório, com provedores emulados e dados sintéticos e proxy. Não representam desempenho em investigações reais. A discussão completa está no Capítulo 5 do TCC.
+
+| Componente | Resultado |
+|---|---|
+| Coleta e integridade | 1.000 de 1.000 coletas íntegras (IC de 95%: 99,62% a 100%); hash idêntico ao do `sha256sum` |
+| E1 – hash perceptual | Precisão 1,00 e nenhum falso positivo em 2.000 negativos; revocação 0,69 no limiar operacional de 10 bits (0,76 em 31 bits), limitada por recorte e marca-d'água |
+| E2 – conteúdo explícito | Não medido, por restrição ética (exigiria imagens explícitas rotuladas) |
+| E3 – idade | MiVOLO no UTKFace: precisão 98,21%, revocação 87,30% (110 de 126 menores), F1 0,924; possível sobreposição com o treinamento do modelo |
+| E4 – aliciamento | AUC 0,870 nos negativos duros; revocação 0,844 com 28,7% de falsos positivos; uso restrito à triagem com revisão humana |
+| E5 – anomalias | F1 0,947 para anomalias marcadas (severidade 1,0); 0,668 para anomalias sutis (severidade 0,10); dados sintéticos |
+| Cadeia de custódia | Registro, transferência entre duas organizações com rejeição das tentativas indevidas, detecção da alteração de 1 bit e cadeia reconstituída do ledger; latência mediana de 2,16 s |
+| Explicabilidade | Estabilidade do LIME (Jaccard) de 0,73, com o hash do mapa de importância registrado no laudo |
+
+## Estrutura do repositório
 
 ```
 ccf-framework/
-├── docs/
-│   ├── ADR/                  # 8 Architecture Decision Records
-│   └── validacao/            # Comparação com ferramentas tradicionais, matriz de riscos, testes qualitativos
-├── modulo_coleta/            # Conectores AWS, Azure, GCP, Docker + hashing forense
+├── ccf                         # atalho da interface de linha de comando
+├── ccf_cli/                    # comandos ./ccf (status, ambiente, fabric, cenario, demo...)
+├── modulo_coleta/              # coletores AWS S3, Azure Blob, GCS e Docker + hashing (SHA-256/MD5)
+├── modulo_ia/                  # estágios E1 a E6, modelos e experimentos
 ├── modulo_blockchain/
-│   └── chaincode/custody/    # Chaincode Go: registro, transferência, verificação de custódia
-├── modulo_ia/
-│   ├── perceptual_hash.py       # E1 — Hash Perceptual (PDQ Hash)
-│   ├── triagem.py               # E1 — Triagem contra base de hashes conhecidos
-│   ├── visao_computacional.py   # E2 — Classificação de conteúdo (OpenNSFW2)
-│   ├── estimativa_idade.py      # E3 — Estimativa de idade (MiVOLO)
-│   ├── deteccao_grooming.py     # E4 — Detecção de grooming (embeddings, PAN12)
-│   ├── deteccao_anomalias.py    # E5 — Detecção de anomalias (Isolation Forest)
-│   ├── xai.py                   # E6 — Explicabilidade (LIME + score de concordância)
-│   └── models/                  # Pesos de modelos fine-tuned (fora do Git, ver .gitignore)
+│   ├── chaincode/custody/      # contrato de custódia em Go (v2)
+│   └── registrar_custodia.py   # cliente Python (peer CLI)
 ├── modulo_integracao/
-│   ├── cenarios_simulacao/      # Orquestradores C1, C2, C3 (RF14) + scripts de execução real
-│   ├── laudo_pericial.py        # Gerador de laudo PDF (RF12)
-│   └── logs/                    # Logs de execução e laudos gerados
-├── docker-compose.yml         # Emuladores multi-cloud (LocalStack, Azurite, fake-gcs-server)
-└── pyproject.toml
+│   ├── cenarios_simulacao/     # cenários C1 a C4, adulteração, custódia completa, benchmark
+│   ├── avaliacao_caso.py       # regras R1 a R4 do caso multimodal
+│   ├── laudo_pericial.py       # geração do laudo em PDF
+│   └── logs/                   # logs de execução e laudos dos cenários
+├── docs/
+│   ├── ADR/                    # registros de decisão arquitetural
+│   ├── validacao/              # comparação com ferramentas, matriz de riscos, rastreabilidade normativa
+│   └── tcc/                    # texto e figuras do Capítulo 5
+├── docker-compose.yml          # emuladores LocalStack, Azurite e fake-gcs-server
+├── pyproject.toml / poetry.lock
+└── LICENSE
 ```
 
 ## Pré-requisitos
 
-- SO: Ubuntu 22.04 LTS (nativo ou via WSL2 no Windows)
-- Docker + Docker Compose
-- Python 3.11
-- Poetry 2.x
-- Go 1.22+ (para compilar o chaincode)
-- Git
+- Ubuntu 22.04 LTS (nativo ou WSL2 no Windows)
+- Docker e Docker Compose
+- Python 3.11 e Poetry 2.x
+- Go 1.22 ou superior (chaincode)
+- Hyperledger Fabric 2.5 (`fabric-samples`) em `~/fabric-dev/fabric-samples`
+- Conta gratuita no LocalStack (token de autenticação)
 
 ## Instalação
 
-### 1. Clonar o repositório
-
-```
-git clone https://github.com/lorenaguedess/ccf-framework.git
+```bash
+git clone https://github.com/lorenaguedes/ccf-framework.git
 cd ccf-framework
-```
-
-### 2. Instalar dependências Python
-
-```
 poetry env use python3.11
 poetry install
 ```
 
-**Dependências instaladas fora do Poetry** (limitação conhecida, ver ADR 006/007):
+Dependências instaladas fora do Poetry (limitação conhecida, ver ADR 006 e ADR 007):
 
-```
+```bash
 poetry run pip install "setuptools<81"
 poetry run pip install --no-build-isolation "git+https://github.com/WildChlamydia/MiVOLO.git"
 poetry run pip install --force-reinstall "torchvision==0.28.0" --index-url https://download.pytorch.org/whl/cpu
 ```
 
-### 3. Subir os emuladores multi-cloud (AWS/Azure/GCP)
+Crie o arquivo `.env` com o token do LocalStack (ver ADR 002):
 
-```
-docker compose up -d
-docker compose ps
-```
-
-**Nota sobre o LocalStack:** exige conta gratuita e token de autenticação
-(mudança de licenciamento em mar/2026 — ver ADR 002). Configure em `.env`:
 ```
 LOCALSTACK_AUTH_TOKEN=ls-seu-token-aqui
 ```
 
-### 4. Rodar os testes
+## Execução
 
-```
-poetry run pytest --cov --cov-report=term-missing
-```
-
-Resultado esperado: 70+ testes passando, ~98% de cobertura de código de produção.
-
-### 5. Subir a rede Hyperledger Fabric e instalar o chaincode
-
-```
-cd ~/fabric-dev/fabric-samples/test-network
-./network.sh up createChannel -c ccfchannel -ca
-./network.sh deployCC -ccn custody -ccp ~/projetos/ccf-framework/modulo_blockchain/chaincode/custody -ccl go -c ccfchannel
+```bash
+./ccf ambiente          # sobe os emuladores (./ccf ambiente parar para encerrar)
+./ccf fabric iniciar    # rede Fabric, canal ccfchannel e contrato v2
+./ccf status            # confere emuladores, rede, versão do contrato e logs
+./ccf preparar          # grava as evidências sintéticas nos emuladores
 ```
 
-**Nota de compatibilidade:** se falhar com `broken pipe`, desabilite "Use
-containerd for pulling and storing images" em Docker Desktop → Settings →
-General (ver ADR 001).
+Se a rede Fabric já existir, `./ccf fabric deploy` atualiza o contrato e preserva o ledger. `./ccf fabric parar` **apaga o ledger**.
 
-### 6. Executar os cenários de simulação forense (RF14)
+| Comando | O que faz |
+|---|---|
+| `./ccf cenario c1` a `c4` | Executa um cenário (`--controle` no C2 e no C4; `--forcado` no C1) |
+| `./ccf cenario adulteracao` | Altera 1 byte de uma cópia e verifica a detecção |
+| `./ccf cenario custodia` | Transferência Org1 → Org2, tentativas indevidas e cadeia reconstituída |
+| `./ccf cenario todos` | Executa todos os cenários |
+| `./ccf benchmark` | 1.000 coletas e 100 registros no ledger |
+| `./ccf demo --pausar` | C4, controle e adulteração, com pausa entre os passos |
+| `./ccf resumo` / `./ccf laudos` | Resume os logs / lista os laudos gerados |
+| `./ccf testes --go` | Testes Python e do chaincode |
 
+Os cenários também podem ser executados diretamente, por exemplo `poetry run python -m modulo_integracao.cenarios_simulacao.executar_c4_real`. Os laudos ficam em `modulo_integracao/logs/`.
+
+**Problema conhecido:** se a instalação do chaincode falhar com `broken pipe`, desative "Use containerd for pulling and storing images" no Docker Desktop (ADR 001).
+
+## Testes
+
+| Módulo | Testes |
+|---|---|
+| Coleta | 24 |
+| IA (E1 a E6) | 58 |
+| Integração | 92 |
+| Cliente de custódia (Python) | 21 |
+| Interface de linha de comando | 14 |
+| Chaincode (Go) | 19 |
+| **Total** | **228** |
+
+```bash
+poetry run pytest
+./ccf testes --go
 ```
-poetry run python -m modulo_integracao.cenarios_simulacao.executar_c1_real
-poetry run python -m modulo_integracao.cenarios_simulacao.executar_c2_real
-poetry run python -m modulo_integracao.cenarios_simulacao.executar_c3_real
+
+## Apresentação da defesa
+
+Os slides da defesa, com demonstrações ao vivo no framework, estão no branch [`apresentacao`](https://github.com/lorenaguedes/ccf-framework/tree/apresentacao), separado para não alterar o estado do repositório descrito no TCC. Nesse branch:
+
+```bash
+./ccf status
+./ccf apresentacao      # http://localhost:8765
 ```
 
-## Testes e Qualidade
+## Documentação
 
-| Módulo | Testes | Cobertura |
-|---|---|---|
-| Coleta Multi-Nuvem (AWS/Azure/GCP/Docker) | 27+ | ~100% |
-| Blockchain (chaincode custody) | 9 | — (Go) |
-| IA Multi-Modal (E1–E6) | 47 | a medir |
-| Integração (C1/C2/C3 + Laudo Pericial) | 16 | — |
+- `docs/ADR/`: 001 (Docker containerd e Fabric), 002 (licenciamento do LocalStack), 003 (testes do chaincode), 006 (setuptools e MiVOLO), 007 (torch e torchvision), 008 (generalização do classificador de aliciamento). Os números 004 e 005 não foram utilizados.
+- `docs/validacao/`: comparação com ferramentas forenses (SHA-256, ExifTool, ImageHash), matriz de riscos, rastreabilidade normativa e teste de gradação do E2 com imagens legais de bancos de imagens.
+- `docs/tcc/`: texto e figuras do Capítulo 5.
 
-## Estágios do Pipeline de IA (Tabela 12, PGT)
+## Limitações
 
-| Estágio | Técnica | Status | Resultado-Chave |
-|---|---|---|---|
-| E1 — Hash Perceptual | PDQ Hash | ✅ | 12 testes, MATCH/NOMATCH funcional |
-| E2 — Visão Computacional | OpenNSFW2 (pré-treinado) | ✅ | Validado com conteúdo neutro e borderline |
-| E3 — Estimativa de Idade | MiVOLO | ✅ | Recall MENOR: 86,51% (zero-shot, supera fine-tuning próprio) |
-| E4 — Detecção de Grooming | Embeddings multilíngues + regressão logística (PAN12, rótulos por janela) | ✅ | AUC 0,870 nos negativos duros; triagem sujeita a revisão humana (ADR 008) |
-| E5 — Detecção de Anomalias | Isolation Forest | ✅ | 7 testes, detecção de outliers sintéticos validada |
-| E6 — XAI Transversal | LIME + score de concordância | ✅ | Divergência LIME/SHAP documentada como achado |
+- Ambiente de laboratório: provedores emulados e dados sintéticos e proxy.
+- E2 sem métricas de erro; E3 não executado nos cenários integrados.
+- Rede Fabric de teste, com duas organizações numa única máquina e sem teste de carga.
+- Horário da coleta informado pelo cliente e identidade registrada no nível da organização.
+- Laudo sem assinatura digital e sem validação jurídica independente.
 
-## Decisões Técnicas Documentadas (ADRs)
+## Conformidade ética e legal
 
-Ver `docs/ADR/` para o histórico completo:
-1. Incompatibilidade Docker containerd/Fabric
-2. Mudança de licenciamento do LocalStack
-3. Migração shimtest → counterfeiter (testes de chaincode)
-4–5. (reservado)
-6. Compatibilidade setuptools/MiVOLO
-7. Compatibilidade torch/torchvision
-8. Limitação de generalização do classificador de grooming (atualizado após redesenho)
+O desenvolvimento seguiu as Resoluções CNS nº 466/2012 e nº 510/2016, o Estatuto da Criança e do Adolescente e, como diretriz, os princípios de necessidade e minimização da LGPD: o ledger guarda apenas hashes e metadados, nunca o conteúdo das evidências.
 
-## Validação (Fase 6)
+## Como citar
 
-Ver `docs/validacao/` para:
-- Comparação formal com ferramentas forenses tradicionais (SHA-256, ExifTool, ImageHash)
-- Matriz de riscos técnicos, legais e éticos (21 riscos identificados, 15 mitigados)
-- Testes qualitativos do pipeline E2/E3 com imagens reais consentidas
-
-## Conformidade Ética e Legal
-
-Este projeto opera exclusivamente com datasets proxy éticos e emuladores
-locais, sem acesso a material ilícito real ou infraestrutura de produção de
-terceiros, em conformidade com as Resoluções CNS nº 466/2012 e nº 510/2016,
-o ECA (art. 241-B §2º) e a LGPD.
+GUEDES, Lorena de Oliveira. **Perícia digital multimodal em ambientes de nuvem para combate à exploração sexual infantil online (CSAM)**: um framework investigativo baseado em inteligência artificial explicável e blockchain. 2026. Trabalho de Conclusão de Curso (Bacharelado em Sistemas de Informação) – Escola Superior de Propaganda e Marketing, São Paulo, 2026.
 
 ## Licença
 
-MIT
+[MIT](LICENSE)
